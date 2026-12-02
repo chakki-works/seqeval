@@ -3,7 +3,7 @@
 seqeval is a Python framework for sequence labeling evaluation.
 seqeval can evaluate the performance of chunking tasks such as named-entity recognition, part-of-speech tagging, semantic role labeling and so on.
 
-This is well-tested by using the Perl script [conlleval](https://www.clips.uantwerpen.be/conll2002/ner/bin/conlleval.txt),
+This is well-tested by using the Perl script [conlleval](https://github.com/chakki-works/seqeval/blob/master/tests/conlleval.pl),
 which can be used for measuring the performance of a system that has processed the CoNLL-2000 shared task data.
 
 ## Support features
@@ -34,7 +34,7 @@ seqeval supports the two evaluation modes. You can specify the following mode to
 - default
 - strict
 
-The default mode is compatible with [conlleval](https://www.clips.uantwerpen.be/conll2002/ner/bin/conlleval.txt). If you want to use the default mode, you don't need to specify it:
+The default mode is compatible with [conlleval](https://github.com/chakki-works/seqeval/blob/master/tests/conlleval.pl). If you want to use the default mode, you don't need to specify it:
 
 ```python
 >>> from seqeval.metrics import accuracy_score
