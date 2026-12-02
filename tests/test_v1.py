@@ -4,6 +4,8 @@ from sklearn.exceptions import UndefinedMetricWarning
 from sklearn.utils._testing import (assert_array_almost_equal,
                                     assert_array_equal)
 
+from seqeval.metrics import \
+    classification_report as default_classification_report
 from seqeval.metrics.v1 import (check_consistent_length, classification_report,
                                 precision_recall_fscore_support, unique_labels)
 from seqeval.scheme import IOB2
@@ -205,6 +207,15 @@ class TestClassificationReport:
             }
         }
         assert report == expected_report
+
+    def test_output_dict_ignores_digits(self):
+        y_true = [['B-A', 'B-B', 'O', 'B-A']]
+        y_pred = [['O', 'B-B', 'B-C', 'B-A']]
+        for report_fn in (classification_report, default_classification_report):
+            report_default = report_fn(y_true, y_pred, output_dict=True)
+            report_digits = report_fn(y_true, y_pred, digits=4, output_dict=True)
+            assert report_digits == report_default
+            assert report_digits['A']['f1-score'] == pytest.approx(2 / 3)
 
     def test_output_string(self):
         y_true = [['B-A', 'B-B', 'O', 'B-A']]
